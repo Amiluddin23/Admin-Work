@@ -52,7 +52,14 @@ For 2027, the sheet is "Expenses 2027" (ID `1NAUIWRTBc9cdPyfCQvVfmEcnXDt5RpEdx8n
    - Columns C–H: Kategori, Butiran (short item list with qty/weight, comma-separated), Pembekal / kedai, Cara bayar, Jumlah (plain number, e.g. `68.3`, no "RM"), Resit.
    - Use two `update_values` calls per block: `Rekod Belian!A<r>:A<n>` and `Rekod Belian!C<r>:H<n>`.
 
-7. **Confirm.**
+7. **Keep the sheet in date order (susun ikut tarikh).** This applies to both the trial sheet and Expenses 2027.
+   - After writing, read `Rekod Belian!A5:H1000` again. If any row's date is earlier than the row above it (e.g. a receipt keyed in late), rearrange.
+   - Sort all filled rows by date, oldest first. Keep the existing order for rows with the same date, so the rows of a split receipt stay together and a late receipt goes after the others of its date.
+   - Rewrite only columns A and C–H from row 5 down, as in step 6 (date as a serial number, amount as a plain number). **Never use the Sheets sort feature and never touch column B**: rewriting values keeps the Bulan formulas correct.
+   - The rewritten block must have exactly the same rows as before, just reordered. Check that the row count and the total of column G are unchanged.
+   - Do this check every time `/resit` runs, even when no new receipt was added, so that rows the user typed in by hand also get sorted.
+
+8. **Confirm.**
    - Re-read the written rows and `Ringkasan!A4:N13`.
    - Reply with a short table of what was added (date, category, shop, payment, amount, receipt no.) and the new month total.
    - List anything unclear (blurry total, guessed payment method, guessed category), so the user can correct it.
